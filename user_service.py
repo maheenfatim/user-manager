@@ -3,14 +3,15 @@ class UserService:
         self.users = set()
 
     def add_user(self, username):
-        if username:
-            self.users.add(username.lower())
-            return True
-        return False
+        if not isinstance(username, str) or not username.strip():
+            raise ValueError("Username must be a non-empty string")
+        self.users.add(username.strip().lower())
 
     def remove_user(self, username):
-        if username and username.lower() in self.users:
-            self.users.remove(username.lower())
+        if not isinstance(username, str) or not username.strip():
+            raise ValueError("Username must be a non-empty string")
+        if username.strip().lower() in self.users:
+            self.users.remove(username.strip().lower())
             return True
         return False
 
@@ -18,7 +19,7 @@ class UserService:
         """Check if a user exists in the service."""
         if not isinstance(username, str):
             raise TypeError("Username must be a string")
-        return username.strip() != "" and username.lower() in self.users
+        return username.strip().lower() in self.users
 
     def total_users(self):
         return len(self.users)
