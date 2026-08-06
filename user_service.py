@@ -17,8 +17,8 @@ class UserService:
 
     def user_exists(self, username):
         """Check if a user exists in the service."""
-        if not isinstance(username, str):
-            raise TypeError("Username must be a string")
+        if not isinstance(username, str) or not username.strip():
+            raise ValueError("Username must be a non-empty string")
         return username.strip().lower() in self.users
 
     def total_users(self):
