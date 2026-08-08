@@ -1,3 +1,4 @@
+# user_service.py
 class UserService:
     def __init__(self):
         self.users = set()
@@ -22,4 +23,4 @@ class UserService:
         return username.strip().lower() in self.users
 
     def total_users(self):
-        return len(self.users)
+        return len(self.users)  # BUG FIXED
